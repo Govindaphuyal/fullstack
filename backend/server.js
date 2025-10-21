@@ -611,12 +611,32 @@ return res.status(200).json({
   
 })
 app.patch('/api/users/update/:id',async(req,res)=>{
-   const user=await UserTable.findByIdAndUpdate(req.params.id,req.body,{new:true});
+try {
+  if(req.body.password){
+const salt = bcrypt.genSaltSync(10);
+const hashPassword = await bcrypt.hash(req.body.password, salt);
+const userupdated=await UserTable.findByIdAndUpdate(req.params.id,{...req.body,password:hashPassword},{new:true});
    return res.status(200).json({
       success: true,
-      data: user,
+      data: userupdated,
       msg: "user updated successfully",
     });
+  }
+   const userupdated=await UserTable.findByIdAndUpdate(req.params.id,req.body,{new:true});
+   return res.status(200).json({
+      success: true,
+      data: userupdated,
+      msg: "user updated successfully",
+    });
+} catch (error) {
+  return res.status(500).json({
+      success: false,
+     error:error,
+      msg: "imporper email and password",
+    });
+}
+  
+   
 })
 app.delete('/api/users/delete/:id',async(req,res)=>{
    const user=await UserTable.findByIdAndDelete(req.params.id);
