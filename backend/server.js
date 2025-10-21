@@ -654,7 +654,7 @@ app.get('/api/users/:id',async(req,res)=>{
    } catch (error) {
 
     return res.status(500).json({
-      success: true,
+      success: false,
      error:error,
       msg: "imporper email and password",
     });
