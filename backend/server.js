@@ -639,7 +639,7 @@ app.get('/api/users',async(req,res)=>{
    return res.status(200).json({
       success: true,
      data:user,
-      msg: "user delete successfully",
+      msg: "user fetched successfully",
     });
 })
 app.get('/api/users/:id',async(req,res)=>{
@@ -649,7 +649,7 @@ app.get('/api/users/:id',async(req,res)=>{
    return res.status(200).json({
       success: true,
      data:user,
-      msg: "user fetched successfully",
+      msg: "single user fetched successfully",
     });
    } catch (error) {
 
