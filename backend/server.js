@@ -18,7 +18,7 @@ cloudinary.config({
 app.use(express.json());
 app.use(
   cors({
-    origin: "https://localhost:5173",
+    origin: "https://localhost:3000",
   })
 );
 try {
@@ -685,3 +685,4 @@ app.get('/api/users/:id',async(req,res)=>{
 app.listen(4000, () => {
   console.log("server is running in port 4000");
 });
+
