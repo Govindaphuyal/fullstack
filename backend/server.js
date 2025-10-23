@@ -18,7 +18,7 @@ cloudinary.config({
 app.use(express.json());
 app.use(
   cors({
-    origin: "https://localhost:3000",
+    origin: ["http://localhost:3000", "https://fullstack-frqi.onrender.com"],
   })
 );
 try {
@@ -685,4 +685,5 @@ app.get('/api/users/:id',async(req,res)=>{
 app.listen(4000, () => {
   console.log("server is running in port 4000");
 });
+
 
